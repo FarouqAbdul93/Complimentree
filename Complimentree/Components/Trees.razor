@@ -1,0 +1,46 @@
+﻿@rendermode InteractiveServer
+@using Complimentree.Models
+
+<h2>Trees</h2>
+
+<ul>
+    @foreach (var treeItem in trees)
+    {
+        <li>
+            <TreeDisplay Tree="treeItem" />
+            <input type="text" @bind="customCompliment" placeholder="Write your own compliment..." />
+            <button @onclick="() => AddCompliment(treeItem.Id)">Compliment this tree!</button>
+        </li>
+    }
+</ul>
+
+@code {
+    private string customCompliment = "";
+
+    public List<Tree> trees = new List<Tree>
+    {
+        new Tree { Id = 1, Name = "Old Oak", Species = "Oak", Size = "Large", Latitude = 53.4808, Longitude = -2.2426,
+            Compliments = new List<Compliment> { new Compliment { Id = 1, Text = "You're absolutely tree-mendous!" } } },
+        new Tree { Id = 2, Name = "Blossom", Species = "Cherry", Size = "Medium", Latitude = 51.5074, Longitude = -0.1278 },
+        new Tree { Id = 3, Name = "Giant George", Species = "Sequoia", Size = "Enormous", Latitude = 37.7749, Longitude = -122.4194 },
+        new Tree { Id = 4, Name = "Willow Wisp", Species = "Willow", Size = "Medium", Latitude = 52.4862, Longitude = -1.8904 },
+        new Tree { Id = 5, Name = "The Elder", Species = "Elder", Size = "Small", Latitude = 53.8008, Longitude = -1.5491 }
+    };
+
+    public void AddCompliment(int id)
+    {
+        var tree = trees.FirstOrDefault(t => t.Id == id);
+        if (tree != null)
+        {
+            if (!string.IsNullOrWhiteSpace(customCompliment))
+            {
+                tree.Compliments.Add(new Compliment { Id = tree.Compliments.Count + 1, Text = customCompliment });
+                customCompliment = "";
+            }
+            else
+            {
+                tree.Compliments.Add(Compliment.GetCompliment());
+            }
+        }
+    }
+}

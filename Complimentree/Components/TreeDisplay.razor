@@ -1,0 +1,22 @@
+﻿@using Complimentree.Models
+
+<h3>@Tree.Name</h3>
+<p>Species: @Tree.Species</p>
+<p>Size: @Tree.Size</p>
+<p>Location: @Tree.Latitude, @Tree.Longitude</p>
+
+@if (Tree.Compliments.Count > 0)
+{
+    <h4>Compliments:</h4>
+    <ul>
+        @foreach (var compliment in Tree.Compliments)
+        {
+            <li>@compliment.Text</li>
+        }
+    </ul>
+}
+
+@code {
+    [Parameter]
+    public Tree Tree { get; set; }
+}
